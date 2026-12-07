@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fatima Mabel C. Lazo | Senior Document Controller &amp; Metadata Forensic Analyst</title>
+  <style>
+    :root {
+      --emerald: #0F3824;
+      --emerald-light: #185136;
+      --espresso: #3B1E14;
+      --espresso-soft: #542D1E;
+      --gold: #C59B27;
+      --gold-light: #E2BE53;
+      --ivory: #F7F5EE;
+      --card-bg: #FFFFFF;
+      --border: #DFD8C8;
+      --text-main: #1F2421;
+      --text-muted: #5A534A;
+      --pass-bg: #E6F4EC;
+      --pass-text: #0F3824;
+      --fail-bg: #FDECEA;
+      --fail-text: #9B2226;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--ivory);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* Header & Hero */
+    header {
+      background: linear-gradient(135deg, var(--emerald) 0%, #092417 65%, var(--espresso) 100%);
+      color: var(--ivory);
+      padding: 44px 24px 36px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .badge-pill {
+      display: inline-block;
+      background: rgba(197, 155, 39, 0.18);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .hero-desc {
+      max-width: 720px;
+      font-size: 15px;
+      color: #E8E3D5;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 220px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: none;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #1A1408;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--ivory);
+      border: 1.5px solid var(--gold);
+    }
+
+    .btn-outline:hover {
+      background: rgba(197, 155, 39, 0.15);
+    }
+
+    /* Navigation Tabs */
+    .nav-bar {
+      background: var(--espresso);
+      border-bottom: 2px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 24px;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: #EAE2D3;
+      border: 1px solid transparent;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+
+    .tab-btn.active {
+      background: var(--emerald);
+      color: var(--gold-light);
+      border-color: var(--gold);
+    }
+
+    /* Sections */
+    main {
+      padding: 32px 24px 60px;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .section-header {
+      margin-bottom: 24px;
+      border-left: 4px solid var(--gold);
+      padding-left: 14px;
+    }
+
+    .section-header h2 {
+      font-size: 24px;
+      color: var(--emerald);
+      margin-bottom: 4px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 8px rgba(59, 30, 20, 0.04);
+    }
+
+    .card h3 {
+      color: var(--espresso);
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    /* Process Flow Pipeline */
+    .pipeline {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .gate-box {
+      background: var(--ivory);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--emerald);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .gate-box.gold-top {
+      border-top-color: var(--gold);
+    }
+
+    .gate-tag {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--emerald);
+      background: rgba(15, 56, 36, 0.1);
+      padding: 3px 8px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .gate-box h4 {
+      font-size: 15px;
+      color: var(--espresso);
+      margin-bottom: 6px;
+    }
+
+    .gate-box p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Diagram Embed Box */
+    .embed-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .embed-controls input {
+      flex: 1;
+      min-width: 240px;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    .diagram-frame {
+      width: 100%;
+      min-height: 320px;
+      border: 1.5px dashed var(--gold);
+      border-radius: 8px;
+      background: #FCFBF7;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .swimlane-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .lane-role {
+      background: var(--emerald);
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 12px;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .lane-role.alt {
+      background: var(--espresso);
+    }
+
+    .lane-steps {
+      background: #FFFFFF;
+      padding: 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-main);
+    }
+
+    /* ISO 19650 Generator & Validator */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 4px;
+    }
+
+    .field-group select, .field-group input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #FFFFFF;
+      font-size: 13.5px;
+    }
+
+    .generated-code-box {
+      background: var(--emerald);
+      color: var(--gold-light);
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      padding: 14px 18px;
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .validator-input-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .validator-input-row input {
+      flex: 1;
+      min-width: 260px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--espresso);
+      border-radius: 6px;
+      font-family: 'Consolas', monospace;
+      font-size: 15px;
+    }
+
+    .audit-result {
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-top: 12px;
+      display: none;
+    }
+
+    .audit-result.pass {
+      display: block;
+      background: var(--pass-bg);
+      color: var(--pass-text);
+      border-left: 5px solid var(--emerald);
+    }
+
+    .audit-result.fail {
+      display: block;
+      background: var(--fail-bg);
+      color: var(--fail-text);
+      border-left: 5px solid #9B2226;
+    }
+
+    /* Proprietary ApexLaz Showcase */
+    .ip-banner {
+      background: linear-gradient(90deg, var(--espresso), var(--espresso-soft));
+      color: var(--ivory);
+      padding: 16px 20px;
+      border-radius: 8px;
+      border-left: 5px solid var(--gold);
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 20px;
+    }
+
+    .feature-card h3 {
+      color: var(--emerald);
+      font-size: 17px;
+      margin-bottom: 8px;
+    }
+
+    .feature-card ul {
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+    }
+
+    .feature-card li {
+      margin-bottom: 6px;
+    }
+
+    /* Badges & Certificates Gallery */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .cred-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .badge-img-wrap {
+      width: 110px;
+      height: 110px;
+      margin: 0 auto 12px;
+      border-radius: 12px;
+      background: var(--ivory);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .badge-img-wrap img {
+      max-width: 92px;
+      max-height: 92px;
+      object-fit: contain;
+    }
+
+    .badge-fallback {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--emerald);
+      padding: 8px;
+      text-align: center;
+    }
+
+    .cred-issuer {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+
+    .cred-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--espresso);
+      margin: 4px 0 8px;
+    }
+
+    .cred-meta {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .cred-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      font-size: 12px;
+      padding: 7px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-emerald {
+      background: var(--emerald);
+      color: #FFFFFF;
+      border: none;
+    }
+
+    .btn-emerald:hover {
+      background: var(--emerald-light);
+    }
+
+    .btn-gold-outline {
+      background: transparent;
+      color: var(--espresso);
+      border: 1.5px solid var(--gold);
+    }
+
+    /* Timeline */
+    .timeline {
+      border-left: 3px solid var(--gold);
+      padding-left: 20px;
+      margin-left: 8px;
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 22px;
+    }
+
+    .timeline-item::before {
+      content: "";
+      width: 13px;
+      height: 13px;
+      background: var(--emerald);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      position: absolute;
+      left: -28px;
+      top: 5px;
+    }
+
+    .timeline-date {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .timeline-role {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--espresso);
+    }
+
+    .timeline-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Certificate Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 20, 0.78);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      max-width: 760px;
+      width: 100%;
+      padding: 22px;
+      position: relative;
+      text-align: center;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      background: var(--espresso);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      padding: 5px 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-img {
+      max-width: 100%;
+      max-height: 70vh;
+      margin-top: 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    footer {
+      background: var(--espresso);
+      color: #DFD8C8;
+      text-align: center;
+      padding: 24px;
+      font-size: 13px;
+      border-top: 3px solid var(--gold);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <span class="badge-pill">ISO 19650 &bull; ISO 9001 Cl. 7.5 &bull; AS 1100 &bull; CDE Governance</span>
+          <h1>Fatima Mabel C. Lazo</h1>
+          <div class="hero-subtitle">Senior Document Controller &amp; Metadata Forensic Analyst</div>
+          <p class="hero-desc">
+            Specializing in end-to-end AEC Document Control system setup, Master Document Registers (MDR), Vendor Document Register Lists (VDRL), Common Data Environment (CDE) lifecycle governance, and forensic title-block &amp; revision integrity verification.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <a href="https://fmclazo.softr.app" target="_blank" class="btn btn-gold">Open Live Portal Demo</a>
+          <button class="btn btn-outline" onclick="switchTab('tab-apexlaz', document.querySelectorAll('.tab-btn')[2])">Explore Project ApexLaz&trade;</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar">
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-workflow', this)">1. Standard DC Process Flow</button>
+      <button class="tab-btn" onclick="switchTab('tab-iso', this)">2. ISO 19650 Naming &amp; Validator</button>
+      <button class="tab-btn" onclick="switchTab('tab-apexlaz', this)">3. Proprietary SaaS: Project ApexLaz&trade;</button>
+      <button class="tab-btn" onclick="switchTab('tab-credentials', this)">4. Legit Badges, Certificates &amp; Timeline</button>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- TAB 1: STANDARD DC WORKFLOW -->
+    <section id="tab-workflow" class="tab-panel active">
+      <div class="section-header">
+        <h2>Standard AEC Document Control Workflow (Industry Baseline)</h2>
+        <p>Standardized Common Data Environment (CDE) lifecycle aligned with ISO 19650-2, ISO 9001 Clause 7.5, and AS 1100 drawing conventions across Procore, Oracle Aconex, Autodesk Construction Cloud (ACC), and SharePoint.</p>
+      </div>
+
+      <div class="card">
+        <h3>5-Gate Common Data Environment (CDE) Lifecycle</h3>
+        <div class="pipeline">
+          <div class="gate-box">
+            <span class="gate-tag">Gate 01 &bull; 01_WIP</span>
+            <h4>Work In Progress</h4>
+            <p>Authoring consultants upload discipline drafts (`S0`). Restricted to authoring team only; blocked from site visibility.</p>
+          </div>
+          <div class="gate-box gold-top">
+            <span class="gate-tag">Gate 02 &bull; Pre-Issue QA</span>
+            <h4>Metadata &amp; Title Block Check</h4>
+            <p>Verification of ISO 19650 naming, AS 1100 sheet scaling, revision codes, and completeness before external sharing.</p>
+          </div>
+          <div class="gate-box">
+            <span class="gate-tag">Gate 03 &bull; 02_SHARED</span>
+            <h4>Coordination &amp; Review</h4>
+            <p>Cross-discipline review (`S1–S4`) via Document Distribution Matrix (DDM), formal transmittals, and 5–7 day review SLAs.</p>
+          </div>
+          <div class="gate-box gold-top">
+            <span class="gate-tag">Gate 04 &bull; 03_PUBLISHED</span>
+            <h4>Approved IFC Release</h4>
+            <p>Authorized `Code A` / `A1` Issued for Construction (IFC) drawings released to site field teams in strictly read-only mode.</p>
+          </div>
+          <div class="gate-box">
+            <span class="gate-tag">Gate 05 &bull; 04_ARCHIVED</span>
+            <h4>Superseded Lockdown &amp; Handover</h4>
+            <p>Outdated revisions locked against field use; certified As-Built drawings, VDRL, and O&amp;M manuals compiled for closeout.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Live MS Visio / Draw.io Process Blueprint</h3>
+        <p style="font-size:13.5px; color:var(--text-muted); margin-bottom:12px;">
+          Paste an embed link from <strong>Draw.io (diagrams.net)</strong> or <strong>Microsoft Visio for the Web</strong> below to render your live swimlane diagram, or inspect the built-in multi-role governance matrix.
+        </p>
+        <div class="embed-controls">
+          <input type="url" id="diagramUrlInput" placeholder="Paste Draw.io or MS Visio embed URL (https://...)" />
+          <button class="btn btn-gold" onclick="loadDiagramEmbed()">Load Live Diagram</button>
+          <button class="btn btn-outline" style="color:var(--espresso);" onclick="resetDiagramEmbed()">Show Built-in Swimlane</button>
+        </div>
+        <div id="diagramContainer" class="diagram-frame">
+          <div class="swimlane-grid">
+            <div class="lane-role">Design Consultant / Subcontractor</div>
+            <div class="lane-steps">1. Draft Deliverable (<code>01_WIP</code>) &rarr; 2. Submit via Formal Transmittal &rarr; 3. Address Review Comments (<code>Code B/C</code>)</div>
+            <div class="lane-role alt">Senior Document Controller</div>
+            <div class="lane-steps">1. Metadata, Naming &amp; AS 1100 QA Gate &rarr; 2. Route via DDM &amp; Track Review SLA &rarr; 3. Publish Approved IFC &amp; Lock Superseded Revisions</div>
+            <div class="lane-role">Lead Engineer / PM / Client</div>
+            <div class="lane-steps">1. Technical Review &amp; Comment Resolution Sheet (CRS) &rarr; 2. Formal Sign-Off (<code>Code A / IFC</code>) &rarr; 3. Closeout &amp; Handover Acceptance</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: ISO 19650 GENERATOR & VALIDATOR -->
+    <section id="tab-iso" class="tab-panel">
+      <div class="section-header">
+        <h2>Interactive ISO 19650 Filename Generator &amp; Live Audit Validator</h2>
+        <p>Test how automated metadata validation enforces strict naming conventions before files enter the Common Data Environment.</p>
+      </div>
+
+      <div class="card">
+        <h3>Part A: ISO 19650-2 Document Code Builder</h3>
+        <div class="form-grid">
+          <div class="field-group">
+            <label>Project Code</label>
+            <select id="isoPrj">
+              <option value="APX01">APX01 (Apex Tower)</option>
+              <option value="SYD04">SYD04 (Metro Hub)</option>
+              <option value="MNL02">MNL02 (Civic Center)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Originator</label>
+            <select id="isoOrg">
+              <option value="ARC">ARC (Architect)</option>
+              <option value="STR">STR (Structural)</option>
+              <option value="MEP">MEP (Services)</option>
+              <option value="SUB">SUB (Subcontractor)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Volume / System</label>
+            <select id="isoVol">
+              <option value="Z01">Z01 (Zone 01)</option>
+              <option value="B02">B02 (Building 02)</option>
+              <option value="ZZ">ZZ (All Volumes)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Level / Location</label>
+            <select id="isoLvl">
+              <option value="00">00 (Ground Level)</option>
+              <option value="01">01 (Level 01)</option>
+              <option value="RF">RF (Roof Level)</option>
+              <option value="XX">XX (No Level)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Document Type</label>
+            <select id="isoTyp">
+              <option value="DR">DR (Drawing)</option>
+              <option value="M3">M3 (3D BIM Model)</option>
+              <option value="SH">SH (Schedule)</option>
+              <option value="SP">SP (Specification)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Role</label>
+            <select id="isoRol">
+              <option value="A">A (Architect)</option>
+              <option value="S">S (Structural Engr)</option>
+              <option value="M">M (Mechanical Engr)</option>
+              <option value="C">C (Civil Engr)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label>Sequence Number</label>
+            <input type="text" id="isoNum" value="0001" maxlength="4" />
+          </div>
+        </div>
+        <button class="btn btn-gold" onclick="buildIsoCode()">Generate Compliant Code</button>
+        <div class="generated-code-box" style="margin-top:14px;">
+          <span id="generatedCodeDisplay">APX01-ARC-Z01-00-DR-A-0001</span>
+          <button class="btn btn-outline" onclick="sendToValidator()">Send to Live Validator &rarr;</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Part B: Live Recruiter Filename Validator</h3>
+        <p style="font-size:13.5px; color:var(--text-muted);">
+          Type or paste any document code below to test the regex metadata gate (Format: <code>PRJ-ORG-VOL-LVL-TYP-ROL-NUM</code>).
+        </p>
+        <div class="validator-input-row">
+          <input type="text" id="validatorInput" placeholder="e.g., APX01-STR-Z01-01-DR-S-0104" />
+          <button class="btn btn-gold" onclick="validateFilename()">Run Metadata Audit</button>
+          <button class="btn btn-emerald btn-sm" onclick="testSample(true)">Test Valid Example</button>
+          <button class="btn btn-gold-outline btn-sm" onclick="testSample(false)">Test Invalid Example</button>
+        </div>
+        <div id="auditResultBox" class="audit-result"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: PROPRIETARY SAAS MODULE -->
+    <section id="tab-apexlaz" class="tab-panel">
+      <div class="section-header">
+        <h2>Proprietary SaaS &amp; R&amp;D Innovation: My DC Library &times; Project ApexLaz&trade;</h2>
+        <p>Distinct from standard industry workflows above, Project ApexLaz is an original forensic document governance architecture engineered by Fatima Mabel C. Lazo.</p>
+      </div>
+
+      <div class="ip-banner">
+        <strong>Proprietary Architecture &amp; IP Notice:</strong> The workflows, verification algorithms, and governance schemas below represent original intellectual property (&copy; 2026 Fatima Mabel C. Lazo &mdash; My DC Library &times; Project ApexLaz). Built as a lightweight forensic QA/QC layer compatible with Procore, Aconex, ACC, SharePoint, and Airtable/Softr portals.
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <h3>1. Offline Title-Block QR &amp; SHA-256 Stamping</h3>
+          <ul>
+            <li>Embeds a cryptographic <strong>SHA-256 file fingerprint</strong>, Document ID, Revision, and UTC timestamp directly onto issued PDF sheets.</li>
+            <li>Enables field teams to verify drawing authenticity <strong>100% offline</strong>—even in zero-signal basements or remote sites.</li>
+            <li>Binds approvals to an electronic attribution token aligned with <strong>RA 8792</strong> (Philippine Electronic Commerce Act).</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>2. Red-Blue Forensic Pixel Diff Auditor</h3>
+          <ul>
+            <li>Performs automated pixel-by-pixel visual comparison between baseline (<code>Rev N</code>) and revised (<code>Rev N+1</code>) PDF drawings.</li>
+            <li>Highlights deleted geometry in <strong>Blue</strong> and added geometry in <strong>Red</strong> with exact visual variance percentages.</li>
+            <li>Detects unclouded ("silent") revisions before construction execution or progress billing certification.</li>
+          </ul>
+        </div>
+        <div class="feature-card">
+          <h3>3. Multi-Tenant RBAC &amp; Immutable Audit Trail</h3>
+          <ul>
+            <li>Enforces organization-level <code>Tenant_ID</code> isolation paired with 6-tier Role-Based Access Control (RBAC).</li>
+            <li>Records every status transition, transmittal, and revision lockdown in an append-only <code>System_Audit_Trail</code>.</li>
+            <li>Designed for <strong>RA 10173</strong> (Data Privacy Act of 2012) compliance and structured As-Built closeout handover.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: CREDENTIALS, BADGES & WORK EXPERIENCE -->
+    <section id="tab-credentials" class="tab-panel">
+      <div class="section-header">
+        <h2>Verified Digital Badges, Certificates &amp; Experience Timeline</h2>
+        <p>Official vendor accreditations, CDE certifications, and hands-on document control &amp; records governance track record.</p>
+      </div>
+
+      <div class="card">
+        <h3>Official Badges &amp; Accredited Certifications</h3>
+        <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">
+          Click <strong>View Certificate</strong> to inspect the credential preview or <strong>Verify Credential</strong> to open the official issuer link.
+        </p>
+        <div class="badge-grid">
+
+          <!-- Badge 1 -->
+          <div class="cred-card">
+            <div>
+              <div class="badge-img-wrap">
+                <img src="assets/aconex-specialist.png" alt="Oracle Aconex Accredited Specialist" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <div class="badge-fallback" style="display:none;">ORACLE ACONEX<br/>SPECIALIST</div>
+              </div>
+              <div class="cred-issuer">Oracle Construction &amp; Engineering</div>
+              <div class="cred-title">Oracle Aconex Accredited Specialist</div>
+              <div class="cred-meta">CDE Workflows, Mail &amp; Transmittals, Document Register Governance</div>
+            </div>
+            <div class="cred-actions">
+              <button class="btn-sm btn-emerald" onclick="openCertModal('Oracle Aconex Accredited Specialist', 'assets/aconex-specialist-cert.png')">View Certificate</button>
+              <a href="https://education.oracle.com" target="_blank" class="btn-sm btn-gold-outline">Verify Credential</a>
+            </div>
+          </div>
+
+          <!-- Badge 2 -->
+          <div class="cred-card">
+            <div>
+              <div class="badge-img-wrap">
+                <img src="assets/aconex-professional.png" alt="Oracle Aconex Accredited Professional" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <div class="badge-fallback" style="display:none;">ORACLE ACONEX<br/>PROFESSIONAL</div>
+              </div>
+              <div class="cred-issuer">Oracle Construction &amp; Engineering</div>
+              <div class="cred-title">Oracle Aconex Accredited Professional &amp; Associate</div>
+              <div class="cred-meta">Project Administration, Review Cycles &amp; Package Closeout</div>
+            </div>
+            <div class="cred-actions">
+              <button class="btn-sm btn-emerald" onclick="openCertModal('Oracle Aconex Accredited Professional', 'assets/aconex-professional-cert.png')">View Certificate</button>
+              <a href="https://education.oracle.com" target="_blank" class="btn-sm btn-gold-outline">Verify Credential</a>
+            </div>
+          </div>
+
+          <!-- Badge 3 -->
+          <div class="cred-card">
+            <div>
+              <div class="badge-img-wrap">
+                <img src="assets/bentley-projectwise.png" alt="Bentley ProjectWise Accredited" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <div class="badge-fallback" style="display:none;">BENTLEY<br/>PROJECTWISE</div>
+              </div>
+              <div class="cred-issuer">Bentley Institute</div>
+              <div class="cred-title">Bentley ProjectWise Accredited</div>
+              <div class="cred-meta">Engineering Content Management, CAD/BIM Revision States &amp; Audit Trails</div>
+            </div>
+            <div class="cred-actions">
+              <button class="btn-sm btn-emerald" onclick="openCertModal('Bentley ProjectWise Accredited', 'assets/bentley-cert.png')">View Certificate</button>
+              <a href="https://www.credly.com" target="_blank" class="btn-sm btn-gold-outline">Verify Credential</a>
+            </div>
+          </div>
+
+          <!-- Badge 4 -->
+          <div class="cred-card">
+            <div>
+              <div class="badge-img-wrap">
+                <img src="assets/plannerly-iso19650.png" alt="Plannerly ISO 19650 Certified" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <div class="badge-fallback" style="display:none;">PLANNERLY<br/>ISO 19650</div>
+              </div>
+              <div class="cred-issuer">Plannerly &mdash; The BIM Management Platform</div>
+              <div class="cred-title">ISO 19650 Information Management Certified</div>
+              <div class="cred-meta">BEP, EIR, MIDP/TIDP Deliverable Tracking &amp; Compliance Verification</div>
+            </div>
+            <div class="cred-actions">
+              <button class="btn-sm btn-emerald" onclick="openCertModal('Plannerly ISO 19650 Certification', 'assets/plannerly-cert.png')">View Certificate</button>
+              <a href="https://plannerly.com" target="_blank" class="btn-sm btn-gold-outline">Verify Credential</a>
+            </div>
+          </div>
+
+          <!-- Badge 5 -->
+          <div class="cred-card">
+            <div>
+              <div class="badge-img-wrap">
+                <img src="assets/procore-certified.png" alt="Procore Certified" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <div class="badge-fallback" style="display:none;">PROCORE<br/>CERTIFIED</div>
+              </div>
+              <div class="cred-issuer">Procore Technologies</div>
+              <div class="cred-title">Procore Certified: Project Manager &amp; Core Tools</div>
+              <div class="cred-meta">Role Permissions Governance (RBAC), Drawings, Submittals &amp; RFIs</div>
+            </div>
+            <div class="cred-actions">
+              <button class="btn-sm btn-emerald" onclick="openCertModal('Procore Certification', 'assets/procore-cert.png')">View Certificate</button>
+              <a href="https://learn.procore.com" target="_blank" class="btn-sm btn-gold-outline">Verify Credential</a>
+            </div>
+          </div>
+
+          <!-- Badge 6 -->
+          <div class="cred-card">
+            <div>
+              <div class="badge-img-wrap">
+                <img src="assets/nap-bram-cert.png" alt="NAP BRAM Records Management" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                <div class="badge-fallback" style="display:none;">NAP BRAM<br/>RECORDS GOV</div>
+              </div>
+              <div class="cred-issuer">National Archives of the Philippines (NAP)</div>
+              <div class="cred-title">Basic Records and Archives Management (BRAM)</div>
+              <div class="cred-meta">Records Lifecycle Governance, Retention Schedules &amp; RA 9470 Compliance</div>
+            </div>
+            <div class="cred-actions">
+              <button class="btn-sm btn-emerald" onclick="openCertModal('NAP Basic Records & Archives Management', 'assets/nap-bram-cert.png')">View Certificate</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Work &amp; Systems Governance Timeline</h3>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-date">2025 &ndash; Present</div>
+            <div class="timeline-role">Founder &amp; Lead Architect &mdash; My DC Library &times; Project ApexLaz&trade;</div>
+            <div class="timeline-desc">
+              Designed end-to-end ISO 19650 / ISO 9001 Document Control registers (MDR, VDRL, DDM, Transmittals, RFI/VO Logs), multi-tenant RBAC client portals, offline SHA-256 title-block QR stamping, and automated Red-Blue pixel diff verification tools.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">AEC &amp; Enterprise Operations Track</div>
+            <div class="timeline-role">Senior Document Controller &amp; Metadata Forensic Analyst</div>
+            <div class="timeline-desc">
+              Managed multi-discipline engineering drawings, vendor submittals (VDRL), formal transmittals, superseded revision lockdowns, title-block metadata QA gates, and As-Built / O&amp;M closeout dossiers across cloud CDE environments.
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-date">Administrative &amp; Records Foundation</div>
+            <div class="timeline-role">Records Governance, Compliance &amp; Contract Support Specialist</div>
+            <div class="timeline-desc">
+              Established controlled filing architectures, audit trails, procurement/vendor tracking logs, and regulatory retention governance aligned with ISO quality standards and Philippine statutory compliance.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Certificate Preview Modal -->
+  <div id="certModal" class="modal-backdrop" onclick="closeCertModal(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeCertModal(event, true)">Close &times;</button>
+      <h3 id="modalTitle" style="color:var(--emerald);">Certificate Preview</h3>
+      <p id="modalFallbackMsg" style="font-size:13px; color:var(--text-muted); margin-top:8px; display:none;">
+        Certificate image not yet uploaded to <code>assets/</code>. Upload the PNG/JPG file to your GitHub <code>assets/</code> folder to display it here.
+      </p>
+      <img id="modalImg" class="modal-img" src="" alt="Certificate Preview" onerror="this.style.display='none'; document.getElementById('modalFallbackMsg').style.display='block';" />
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Fatima Mabel C. Lazo &mdash; Senior Document Controller &amp; Metadata Forensic Analyst | My DC Library &times; Project ApexLaz&trade;
+  </footer>
+
+  <script>
+    function switchTab(panelId, btnEl) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(panelId).classList.add('active');
+      if (btnEl) btnEl.classList.add('active');
+    }
+
+    function loadDiagramEmbed() {
+      const url = document.getElementById('diagramUrlInput').value.trim();
+      if (!url || !url.startsWith('http')) {
+        alert('Please enter a valid Draw.io or MS Visio embed URL starting with https://');
+        return;
+      }
+      const container = document.getElementById('diagramContainer');
+      container.innerHTML = `<iframe src="${url}" style="width:100%;height:460px;border:none;border-radius:6px;" allowfullscreen></iframe>`;
+    }
+
+    function resetDiagramEmbed() {
+      const container = document.getElementById('diagramContainer');
+      container.innerHTML = `
+        <div class="swimlane-grid">
+          <div class="lane-role">Design Consultant / Subcontractor</div>
+          <div class="lane-steps">1. Draft Deliverable (<code>01_WIP</code>) &rarr; 2. Submit via Formal Transmittal &rarr; 3. Address Review Comments (<code>Code B/C</code>)</div>
+          <div class="lane-role alt">Senior Document Controller</div>
+          <div class="lane-steps">1. Metadata, Naming &amp; AS 1100 QA Gate &rarr; 2. Route via DDM &amp; Track Review SLA &rarr; 3. Publish Approved IFC &amp; Lock Superseded Revisions</div>
+          <div class="lane-role">Lead Engineer / PM / Client</div>
+          <div class="lane-steps">1. Technical Review &amp; Comment Resolution Sheet (CRS) &rarr; 2. Formal Sign-Off (<code>Code A / IFC</code>) &rarr; 3. Closeout &amp; Handover Acceptance</div>
+        </div>
+      `;
+    }
+
+    function buildIsoCode() {
+      const prj = document.getElementById('isoPrj').value;
+      const org = document.getElementById('isoOrg').value;
+      const vol = document.getElementById('isoVol').value;
+      const lvl = document.getElementById('isoLvl').value;
+      const typ = document.getElementById('isoTyp').value;
+      const rol = document.getElementById('isoRol').value;
+      let num = document.getElementById('isoNum').value.trim().replace(/[^0-9]/g, '');
+      num = num.padStart(4, '0').slice(0, 4);
+      document.getElementById('isoNum').value = num;
+      const code = `${prj}-${org}-${vol}-${lvl}-${typ}-${rol}-${num}`;
+      document.getElementById('generatedCodeDisplay').textContent = code;
+    }
+
+    function sendToValidator() {
+      const code = document.getElementById('generatedCodeDisplay').textContent;
+      document.getElementById('validatorInput').value = code;
+      validateFilename();
+    }
+
+    function testSample(isValid) {
+      document.getElementById('validatorInput').value = isValid
+        ? 'APX01-STR-Z01-01-DR-S-0104'
+        : 'FloorPlan_Final_v2_Revised';
+      validateFilename();
+    }
+
+    function validateFilename() {
+      const raw = document.getElementById('validatorInput').value.trim().toUpperCase();
+      const box = document.getElementById('auditResultBox');
+      const regex = /^([A-Z0-9]{3,6})-([A-Z]{3})-([A-Z0-9]{2,3})-([A-Z0-9]{2})-([A-Z]{2})-([A-Z]{1,2})-([0-9]{4})$/;
+      const match = raw.match(regex);
+
+      if (match) {
+        box.className = 'audit-result pass';
+        box.innerHTML = `
+          <strong>PASSED &mdash; ISO 19650 METADATA GATE CLEARED</strong><br/>
+          File <code>${raw}</code> satisfies all 7 mandatory container fields:<br/>
+          Project: <strong>${match[1]}</strong> | Originator: <strong>${match[2]}</strong> | Volume: <strong>${match[3]}</strong> | Level: <strong>${match[4]}</strong> | Type: <strong>${match[5]}</strong> | Role: <strong>${match[6]}</strong> | Seq: <strong>${match[7]}</strong>.<br/>
+          <em>Status: Cleared for 02_SHARED CDE ingestion.</em>
+        `;
+      } else {
+        box.className = 'audit-result fail';
+        box.innerHTML = `
+          <strong>REJECTED &mdash; NON-COMPLIANT FILENAME (QUARANTINED)</strong><br/>
+          Input <code>${raw || '(empty)'}</code> failed ISO 19650 container validation.<br/>
+          Required 7-segment hyphenated structure: <code>PRJ-ORG-VOL-LVL-TYP-ROL-NUM</code> (e.g., <code>APX01-STR-Z01-01-DR-S-0104</code>).<br/>
+          <em>Action: Auto-returned to originator via Pre-Issue QA Gate.</em>
+        `;
+      }
+    }
+
+    function openCertModal(title, imgPath) {
+      const modal = document.getElementById('certModal');
+      const img = document.getElementById('modalImg');
+      const fallback = document.getElementById('modalFallbackMsg');
+      document.getElementById('modalTitle').textContent = title;
+      fallback.style.display = 'none';
+      img.style.display = 'inline-block';
+      img.src = imgPath;
+      modal.classList.add('open');
+    }
+
+    function closeCertModal(event, force) {
+      if (force || event.target.id === 'certModal') {
+        document.getElementById('certModal').classList.remove('open');
+      }
+    }
+  </script>
+</body>
+</html>
