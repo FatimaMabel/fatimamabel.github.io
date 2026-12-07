@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fatima Mabel C. Lazo | Interactive AEC Document Control &amp; Information Management Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --forest: #0F3824;
+      --forest-dark: #092417;
+      --forest-light: #174E33;
+      --espresso: #3B1E14;
+      --espresso-light: #522B1D;
+      --gold: #C59B27;
+      --gold-soft: #E5C76B;
+      --cream: #F7F5EE;
+      --cream-dark: #EBE7DA;
+      --white: #FFFFFF;
+      --ink: #1C241E;
+      --muted: #526056;
+      --border: #D6D0BE;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    /* Top Navigation Bar */
+    header {
+      background-color: var(--forest-dark);
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 0.85rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .monogram {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: var(--forest);
+      color: var(--gold);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 1px;
+    }
+
+    .brand-text h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--cream);
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+      line-height: 1.1;
+    }
+
+    .brand-text span {
+      color: var(--gold-soft);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    nav {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid rgba(197, 155, 39, 0.35);
+      color: var(--cream);
+      padding: 0.45rem 0.95rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      background: var(--gold);
+      color: var(--forest-dark);
+      border-color: var(--gold);
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--forest) 0%, var(--forest-dark) 100%);
+      color: var(--cream);
+      padding: 3.5rem 5% 3rem;
+      border-bottom: 8px solid var(--espresso);
+      position: relative;
+    }
+
+    .hero-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      background: rgba(197, 155, 39, 0.16);
+      border: 1px solid var(--gold);
+      color: var(--gold-soft);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      color: var(--white);
+    }
+
+    .hero p {
+      color: #DCE5DF;
+      font-size: 1rem;
+      max-width: 650px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: var(--forest-dark);
+      border: none;
+      padding: 0.75rem 1.35rem;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary:hover {
+      background: var(--gold-soft);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--cream);
+      border: 1.5px solid var(--gold);
+      padding: 0.75rem 1.35rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-outline:hover {
+      background: rgba(197, 155, 39, 0.15);
+    }
+
+    .hero-card {
+      background: rgba(9, 36, 23, 0.75);
+      border: 1.5px solid var(--gold);
+      border-radius: 10px;
+      padding: 1.5rem;
+    }
+
+    .hero-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--gold-soft);
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      border-bottom: 1px solid rgba(197, 155, 39, 0.3);
+      padding-bottom: 0.5rem;
+    }
+
+    .spec-list {
+      list-style: none;
+      display: grid;
+      gap: 0.65rem;
+      font-size: 0.88rem;
+    }
+
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.5rem;
+      border-bottom: 1px dashed rgba(247, 245, 238, 0.15);
+      padding-bottom: 0.4rem;
+    }
+
+    .spec-list li strong {
+      color: var(--gold-soft);
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2.5rem 5% 4rem;
+    }
+
+    .section-block {
+      margin-bottom: 3.5rem;
+      scroll-margin-top: 85px;
+    }
+
+    .section-header {
+      border-left: 5px solid var(--gold);
+      padding-left: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header .tag {
+      color: var(--espresso);
+      font-weight: 700;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .section-header h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      color: var(--forest);
+      line-height: 1.2;
+    }
+
+    .section-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 0.3rem;
+    }
+
+    /* Interactive Card Shell */
+    .panel {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--forest);
+      border-radius: 10px;
+      padding: 1.5rem;
+      box-shadow: 0 6px 20px rgba(15, 56, 36, 0.06);
+    }
+
+    /* 1. INTERACTIVE MDR SECTION */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .kpi-box {
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+    }
+
+    .kpi-box .label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+
+    .kpi-box .val {
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-top: 0.15rem;
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+      align-items: center;
+    }
+
+    .controls-row input, .controls-row select {
+      padding: 0.6rem 0.85rem;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: var(--cream);
+      color: var(--ink);
+    }
+
+    .controls-row input {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .controls-row input:focus, .controls-row select:focus {
+      outline: none;
+      border-color: var(--forest);
+      background: var(--white);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+
+    thead {
+      background: var(--forest);
+      color: var(--cream);
+    }
+
+    th, td {
+      padding: 0.75rem 0.9rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:hover {
+      background: var(--cream);
+    }
+
+    .code-pill {
+      font-family: monospace;
+      font-weight: 700;
+      background: var(--cream-dark);
+      color: var(--forest-dark);
+      padding: 0.2rem 0.45rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .st-approved { background: #DCFCE7; color: #166534; }
+    .st-review { background: #FEF3C7; color: #92400E; }
+    .st-wip { background: #E0E7FF; color: #1E40AF; }
+    .st-superseded { background: #FEE2E2; color: #991B1B; text-decoration: line-through; }
+
+    /* 2. INTERACTIVE DDM SIMULATOR */
+    .ddm-selector {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .ddm-pill {
+      background: var(--cream);
+      border: 1.5px solid var(--border);
+      color: var(--ink);
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .ddm-pill.active, .ddm-pill:hover {
+      background: var(--espresso);
+      color: var(--cream);
+      border-color: var(--gold);
+    }
+
+    .ddm-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .ddm-role-card {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      background: var(--cream);
+    }
+
+    .ddm-role-card h4 {
+      color: var(--forest);
+      font-size: 0.95rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .raci-tag {
+      display: inline-block;
+      padding: 0.25rem 0.65rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.45rem;
+    }
+
+    .raci-A { background: var(--forest); color: var(--gold-soft); }
+    .raci-R { background: var(--espresso); color: var(--cream); }
+    .raci-I { background: var(--cream-dark); color: var(--ink); border: 1px solid var(--border); }
+
+    /* 3. CLICKABLE DOCUMENT PROCESS FLOW (VISIO / SWIMLANE STYLE) */
+    .flow-track {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .flow-node {
+      background: var(--cream);
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem 0.85rem;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+      position: relative;
+    }
+
+    .flow-node:hover, .flow-node.active {
+      background: var(--forest);
+      color: var(--cream);
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+
+    .flow-node .step-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gold);
+      letter-spacing: 0.8px;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .flow-node strong {
+      font-size: 0.92rem;
+      display: block;
+      line-height: 1.3;
+    }
+
+    .flow-detail-box {
+      background: var(--espresso);
+      color: var(--cream);
+      border-left: 5px solid var(--gold);
+      border-radius: 8px;
+      padding: 1.35rem;
+    }
+
+    .flow-detail-box h4 {
+      color: var(--gold-soft);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .flow-meta {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: var(--gold-soft);
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(247, 245, 238, 0.2);
+    }
+
+    /* 4. VERIFIED CREDENTIALS & TRAININGS GRID */
+    .cred-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .cred-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--forest);
+      border-radius: 8px;
+      padding: 1.2rem;
+    }
+
+    .cred-issuer {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--espresso);
+      letter-spacing: 0.8px;
+    }
+
+    .cred-card h4 {
+      color: var(--forest);
+      font-size: 1.05rem;
+      margin: 0.25rem 0 0.5rem;
+    }
+
+    .cred-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .training-list {
+      margin-top: 1.5rem;
+      background: var(--forest-dark);
+      color: var(--cream);
+      border-radius: 10px;
+      padding: 1.5rem;
+      border: 1.5px solid var(--gold);
+    }
+
+    .training-list h4 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--gold-soft);
+      font-size: 1.45rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .training-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .t-item {
+      background: rgba(255, 255, 255, 0.06);
+      border-left: 3px solid var(--gold);
+      padding: 0.75rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.86rem;
+    }
+
+    .t-item span {
+      display: block;
+      color: var(--gold-soft);
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    footer {
+      background: var(--forest-dark);
+      color: var(--cream);
+      text-align: center;
+      padding: 2rem 5%;
+      border-top: 4px solid var(--gold);
+      font-size: 0.86rem;
+    }
+
+    footer a {
+      color: var(--gold-soft);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    @media (max-width: 820px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header>
+    <div class="brand-lockup">
+      <div class="monogram">FMCL</div>
+      <div class="brand-text">
+        <h1>Fatima Mabel C. Lazo</h1>
+        <span>AEC Document Controller &amp; Information Management</span>
+      </div>
+    </div>
+    <nav>
+      <button class="nav-btn active" onclick="scrollToSec('mdr-sec', this)">1. Interactive MDR</button>
+      <button class="nav-btn" onclick="scrollToSec('ddm-sec', this)">2. DDM Simulator</button>
+      <button class="nav-btn" onclick="scrollToSec('flow-sec', this)">3. Process Flow</button>
+      <button class="nav-btn" onclick="scrollToSec('cred-sec', this)">4. Certifications</button>
+    </nav>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">ISO 19650 &bull; QA/QC Governance &bull; CDE Administration</span>
+        <h2>Interactive Work Samples: Let My Systems Speak First.</h2>
+        <p>
+          Welcome to my interactive AEC Document Control portfolio. Instead of lengthy explanations, explore live simulations of my <strong>Master Document Register (MDR)</strong>, <strong>Document Distribution Matrix (DDM)</strong>, and <strong>ISO 19650 Swimlane Workflow</strong> below.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#mdr-sec" class="btn-primary">Explore Interactive Samples &darr;</a>
+          <a href="https://fmclazo.softr.app" target="_blank" class="btn-outline">View My DC Library Portal &nearr;</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <h3>Core Technical Snapshot</h3>
+        <ul class="spec-list">
+          <li><strong>Standards</strong> <span>ISO 19650-1/2, ISO 9001, AS 1100</span></li>
+          <li><strong>CDE Platforms</strong> <span>Oracle Aconex (Specialist), Procore, ProjectWise</span></li>
+          <li><strong>BIM &amp; QA Tools</strong> <span>Plannerly, Bluebeam Revu, MS Visio, Draw.io</span></li>
+          <li><strong>Data &amp; Automation</strong> <span>Airtable, SharePoint, Excel KPI, Python QA</span></li>
+          <li><strong>Location / Setup</strong> <span>Quezon City, PH &bull; Remote / Hybrid Ready</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- SECTION 1: INTERACTIVE MASTER DOCUMENT REGISTER (MDR) -->
+    <section id="mdr-sec" class="section-block">
+      <div class="section-header">
+        <span class="tag">Work Sample 01 &bull; Live Register Simulation</span>
+        <h3>Interactive Master Document Register (MDR)</h3>
+        <p>Filter by Discipline or ISO 19650 Suitability Status to inspect naming conventions, revision locks, and live KPI metrics.</p>
+      </div>
+
+      <div class="panel">
+        <div class="kpi-strip">
+          <div class="kpi-box">
+            <div class="label">Visible Documents</div>
+            <div class="val" id="kpi-total">8</div>
+          </div>
+          <div class="kpi-box">
+            <div class="label">Approved for Construction (A1)</div>
+            <div class="val" id="kpi-approved">3</div>
+          </div>
+          <div class="kpi-box">
+            <div class="label">In Review / Shared (S1–S3)</div>
+            <div class="val" id="kpi-review">3</div>
+          </div>
+          <div class="kpi-box">
+            <div class="label">Superseded Lockouts</div>
+            <div class="val" id="kpi-superseded">1</div>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <input type="text" id="mdr-search" placeholder="Search Document No. or Title (e.g., Structural, Plan, Shop Drawing)..." onkeyup="filterMDR()">
+          <select id="mdr-disc" onchange="filterMDR()">
+            <option value="ALL">All Disciplines</option>
+            <option value="ARC">ARC - Architectural</option>
+            <option value="STR">STR - Structural</option>
+            <option value="MEP">MEP - Mechanical/Electrical</option>
+            <option value="CIV">CIV - Civil &amp; Site</option>
+          </select>
+          <select id="mdr-status" onchange="filterMDR()">
+            <option value="ALL">All ISO 19650 Statuses</option>
+            <option value="Approved">A1 - Approved for Construction</option>
+            <option value="In Review">S2/S3 - Shared for Review</option>
+            <option value="WIP">S0 - Work In Progress</option>
+            <option value="Superseded">Superseded (Locked)</option>
+          </select>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ISO 19650 Document Number</th>
+                <th>Document Title</th>
+                <th>Discipline</th>
+                <th>Rev</th>
+                <th>Suitability</th>
+                <th>Status</th>
+                <th>Transmittal Ref</th>
+              </tr>
+            </thead>
+            <tbody id="mdr-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: INTERACTIVE DOCUMENT DISTRIBUTION MATRIX (DDM) -->
+    <section id="ddm-sec" class="section-block">
+      <div class="section-header">
+        <span class="tag">Work Sample 02 &bull; Automated Routing Logic</span>
+        <h3>Interactive Document Distribution Matrix (DDM)</h3>
+        <p>Select a deliverable type below to see how my routing matrix automatically assigns Approval (A), Review (R), and Information (I) permissions across project stakeholders.</p>
+      </div>
+
+      <div class="panel">
+        <div class="ddm-selector" id="ddm-buttons">
+          <button class="ddm-pill active" onclick="selectDDM('Shop Drawings', this)">Shop Drawings (SD)</button>
+          <button class="ddm-pill" onclick="selectDDM('Material Submittal', this)">Material Submittal (MS)</button>
+          <button class="ddm-pill" onclick="selectDDM('Request for Information', this)">Request for Information (RFI)</button>
+          <button class="ddm-pill" onclick="selectDDM('Non-Conformance Report', this)">Non-Conformance Report (NCR)</button>
+          <button class="ddm-pill" onclick="selectDDM('As-Built Handover', this)">As-Built &amp; O&amp;M Dossier</button>
+        </div>
+
+        <div id="ddm-summary" style="background: var(--cream); padding: 0.85rem 1rem; border-radius: 6px; border-left: 4px solid var(--espresso); font-size: 0.9rem;"></div>
+
+        <div class="ddm-grid" id="ddm-cards"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CLICKABLE DOCUMENT PROCESS FLOW (MS VISIO / SWIMLANE) -->
+    <section id="flow-sec" class="section-block">
+      <div class="section-header">
+        <span class="tag">Work Sample 03 &bull; MS Visio / Swimlane Architecture</span>
+        <h3>Clickable Document Control Process Flow</h3>
+        <p>Click any stage in my 6-gate lifecycle workflow to inspect the exact QA/QC verification criteria, SLA turnaround, and audit controls.</p>
+      </div>
+
+      <div class="panel">
+        <div class="flow-track" id="flow-nodes"></div>
+        <div class="flow-detail-box" id="flow-detail"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: VERIFIED CERTIFICATIONS & TRAININGS -->
+    <section id="cred-sec" class="section-block">
+      <div class="section-header">
+        <span class="tag">Verified Credentials &amp; Continuous Upskilling</span>
+        <h3>Licenses, Certifications &amp; Technical Trainings</h3>
+        <p>Accredited across global Common Data Environments (CDEs), BIM Information Management, and Records Governance.</p>
+      </div>
+
+      <div class="cred-grid">
+        <div class="cred-card">
+          <div class="cred-issuer">Oracle University</div>
+          <h4>Oracle Aconex Accredited Specialist</h4>
+          <p>CDE System Administration, Custom Metadata Schemas, Workflow Templates &amp; Role-Based Access Control (RBAC).</p>
+        </div>
+        <div class="cred-card">
+          <div class="cred-issuer">Oracle University</div>
+          <h4>Oracle Aconex Accredited Professional</h4>
+          <p>Bulk Metadata Register Ingestion, Multi-Discipline Transmittals, Confidentiality Locks &amp; Revision Governance.</p>
+        </div>
+        <div class="cred-card">
+          <div class="cred-issuer">Oracle University</div>
+          <h4>Oracle Aconex Accredited Associate</h4>
+          <p>ISO 19650-Aligned Common Data Environment (CDE) Operations, Audit Trail Integrity &amp; Project Mail Control.</p>
+        </div>
+        <div class="cred-card">
+          <div class="cred-issuer">Oracle University</div>
+          <h4>Oracle Learning Explorer: Aconex</h4>
+          <p>Enterprise Cloud CDE Collaboration &amp; Multi-Organization Construction Information Management.</p>
+        </div>
+        <div class="cred-card">
+          <div class="cred-issuer">Bentley Institute</div>
+          <h4>Bentley ProjectWise Accreditation</h4>
+          <p>Engineering Design Work-in-Progress (WIP) File Control, CAD Reference Management &amp; Automated Version Lifecycle.</p>
+        </div>
+        <div class="cred-card">
+          <div class="cred-issuer">Plannerly &bull; Procore</div>
+          <h4>BIM Information Management &amp; Core Tools</h4>
+          <p>ISO 19650 BIM Execution Plan (BEP) Deliverable Tracking, Submittals, RFIs &amp; Field Drawing Control.</p>
+        </div>
+      </div>
+
+      <div class="training-list">
+        <h4>Trainings &amp; Specialized Seminars</h4>
+        <div class="training-items">
+          <div class="t-item">
+            <span>Dec 10–22, 2026 &bull; National Archives of the Philippines</span>
+            <strong>Basic Records and Archives Management (BRAM)</strong> — Retention scheduling, lifecycle governance &amp; archival compliance.
+          </div>
+          <div class="t-item">
+            <span>Nov 07, 2025 &bull; Technical Engineering Seminar</span>
+            <strong>Structural Design Fundamentals</strong> — Reading structural schedules, reinforcement details &amp; engineering drawing standards.
+          </div>
+          <div class="t-item">
+            <span>Aug 17, 2024 &bull; Financial &amp; Project Controls</span>
+            <strong>Virtual Bookkeeping (Xero &amp; QuickBooks)</strong> — Progress billing documentation, variation order logs &amp; audit reconciliation.
+          </div>
+          <div class="t-item">
+            <span>Jul 30, 2021 &bull; DOLE-Accredited Safety Training</span>
+            <strong>Basic Occupational Safety &amp; Health (BOSH SO1 + TOT)</strong> — Site HSE compliance documentation, permits &amp; safety registers.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p><strong>Fatima Mabel C. Lazo (FMCL)</strong> &bull; AEC Document Controller &amp; Information Management Specialist</p>
+    <p style="margin-top: 0.4rem;">
+      Explore System Architecture: <a href="https://fmclazo.softr.app" target="_blank">My DC Library &times; Project ApexLaz (fmclazo.softr.app)</a>
+    </p>
+  </footer>
+
+  <script>
+    // 1. SAMPLE MDR DATA (Simulated ISO 19650 Benchmark)
+    const mdrData = [
+      { docNo: "APX-FMCL-ZZ-01-DR-A-0101", title: "Ground Floor General Arrangement Plan", disc: "ARC", rev: "C02", suit: "A1", status: "Approved", trn: "TRN-ARC-0014" },
+      { docNo: "APX-FMCL-ZZ-B1-DR-S-0204", title: "Basement Foundation & Pile Cap Layout", disc: "STR", rev: "C01", suit: "A1", status: "Approved", trn: "TRN-STR-0009" },
+      { docNo: "APX-FMCL-ZZ-02-DR-M-0312", title: "HVAC Ductwork & Chilled Water Piping Riser", disc: "MEP", rev: "P03", suit: "S2", status: "In Review", trn: "TRN-MEP-0021" },
+      { docNo: "APX-FMCL-ZZ-00-DR-C-0050", title: "Site Grading, Drainage & Utility Tie-In Plan", disc: "CIV", rev: "C01", suit: "A1", status: "Approved", trn: "TRN-CIV-0005" },
+      { docNo: "APX-FMCL-ZZ-03-SH-A-0418", title: "Curtain Wall Mullion & Glazing Shop Drawing", disc: "ARC", rev: "P02", suit: "S3", status: "In Review", trn: "TRN-ARC-0019" },
+      { docNo: "APX-FMCL-ZZ-01-SH-S-0288", title: "Structural Steel Truss Connection Details", disc: "STR", rev: "P01", suit: "S1", status: "In Review", trn: "TRN-STR-0012" },
+      { docNo: "APX-FMCL-ZZ-RF-DR-M-0399", title: "Rooftop Solar & Generator Acoustic Enclosure", disc: "MEP", rev: "W04", suit: "S0", status: "WIP", trn: "Pending QA" },
+      { docNo: "APX-FMCL-ZZ-01-DR-A-0101", title: "Ground Floor General Arrangement Plan (Obsolete)", disc: "ARC", rev: "C01", suit: "SUP", status: "Superseded", trn: "TRN-ARC-0008" }
+    ];
+
+    function renderMDR(rows) {
+      const tbody = document.getElementById("mdr-tbody");
+      tbody.innerHTML = "";
+      rows.forEach(r => {
+        let badgeClass = "st-approved";
+        if (r.status === "In Review") badgeClass = "st-review";
+        if (r.status === "WIP") badgeClass = "st-wip";
+        if (r.status === "Superseded") badgeClass = "st-superseded";
+
+        tbody.innerHTML += `
+          <tr>
+            <td><span class="code-pill">${r.docNo}</span></td>
+            <td><strong>${r.title}</strong></td>
+            <td>${r.disc}</td>
+            <td><strong>${r.rev}</strong></td>
+            <td>${r.suit}</td>
+            <td><span class="status-badge ${badgeClass}">${r.status}</span></td>
+            <td>${r.trn}</td>
+          </tr>
+        `;
+      });
+
+      document.getElementById("kpi-total").textContent = rows.length;
+      document.getElementById("kpi-approved").textContent = rows.filter(x => x.status === "Approved").length;
+      document.getElementById("kpi-review").textContent = rows.filter(x => x.status === "In Review").length;
+      document.getElementById("kpi-superseded").textContent = rows.filter(x => x.status === "Superseded").length;
+    }
+
+    function filterMDR() {
+      const q = document.getElementById("mdr-search").value.toLowerCase();
+      const disc = document.getElementById("mdr-disc").value;
+      const status = document.getElementById("mdr-status").value;
+
+      const filtered = mdrData.filter(item => {
+        const matchText = item.docNo.toLowerCase().includes(q) || item.title.toLowerCase().includes(q) || item.trn.toLowerCase().includes(q);
+        const matchDisc = disc === "ALL" || item.disc === disc;
+        const matchStat = status === "ALL" || item.status === status;
+        return matchText && matchDisc && matchStat;
+      });
+      renderMDR(filtered);
+    }
+
+    // 2. DDM ROUTING MATRIX DATA
+    const ddmConfigs = {
+      "Shop Drawings": {
+        sla: "10 Working Days Review SLA &bull; Mandatory Title Block &amp; Revision Cloud Check",
+        roles: [
+          { org: "Document Control (FMCL)", code: "R", label: "R - Gatekeeper & Compliance Check", desc: "Validates ISO 19650 naming, revision sequence, CAD/PDF match, and logs transmittal." },
+          { org: "Lead Design Consultant (A/E)", code: "A", label: "A - Technical Approval Authority", desc: "Reviews dimensional coordination against Issued-for-Construction (IFC) drawings." },
+          { org: "Project Manager / Client Rep", code: "I", label: "I - Commercial & Schedule Visibility", desc: "Receives automated dashboard status update for long-lead fabrication tracking." },
+          { org: "Site Construction / QA Team", code: "I", label: "I - Issued Only Upon Status A1/A2", desc: "Locked from site access until formal Approved stamp and QR verification are applied." }
+        ]
+      },
+      "Material Submittal": {
+        sla: "7 Working Days Review SLA &bull; Specification Clause &amp; Test Certificate Verification",
+        roles: [
+          { org: "Document Control (FMCL)", code: "R", label: "R - Completeness & Spec Indexing", desc: "Checks product datasheets, ISO/ASTM test certificates, and sample reference tags." },
+          { org: "QA/QC Manager & Discipline Lead", code: "A", label: "A - Compliance & Technical Sign-Off", desc: "Approves equivalency against project technical specifications." },
+          { org: "Procurement & Cost Control", code: "I", label: "I - Purchase Order Release Trigger", desc: "Notified upon approval to authorize supplier PO release." },
+          { org: "Client / Employer Agent", code: "R", label: "R - Final Endorsement (Key Finishes)", desc: "Reviews architectural finishes and major MEP equipment schedules." }
+        ]
+      },
+      "Request for Information": {
+        sla: "5 Working Days Response SLA &bull; Escalation Alert at Day 4",
+        roles: [
+          { org: "Document Control (FMCL)", code: "R", label: "R - Logging, Routing & SLA Tracking", desc: "Assigns unique RFI number, links affected drawings, and enforces response deadline." },
+          { org: "Lead Architect / Engineer", code: "A", label: "A - Technical Clarification Response", desc: "Provides formal design resolution or issues revised sketch/instruction." },
+          { org: "Commercial / QS Team", code: "I", label: "I - Cost & Variation Impact Screen", desc: "Flags responses that trigger potential Variation Orders (VO) or schedule extensions." },
+          { org: "Site Engineering Team", code: "I", label: "I - Field Execution Action", desc: "Receives closed RFI linked directly to the affected MDR drawing record." }
+        ]
+      },
+      "Non-Conformance Report": {
+        sla: "48-Hour Containment SLA &bull; Root Cause &amp; Rectification Evidence Required",
+        roles: [
+          { org: "QA/QC Inspector & DC", code: "R", label: "R - Register Logging & Photo Evidence", desc: "Logs NCR severity, location grid, and tracks corrective action closure evidence." },
+          { org: "Construction / Engineering Lead", code: "A", label: "A - Corrective Disposition Sign-Off", desc: "Approves rework, repair, or concession method statement." },
+          { org: "Client QA Representative", code: "A", label: "A - Final Closeout Verification", desc: "Countersigns re-inspection test results before NCR status moves to Closed." },
+          { org: "Project Director", code: "I", label: "I - Weekly Executive Quality KPI", desc: "Monitors open NCR aging and recurring trade quality trends." }
+        ]
+      },
+      "As-Built & O&M Dossier": {
+        sla: "Handover Gate &bull; 100% Native CAD/BIM + Red-Blue Pixel &amp; SHA-256 Audit",
+        roles: [
+          { org: "Document Control (FMCL)", code: "R", label: "R - Dossier Compilation & Forensic QA", desc: "Runs Red-Blue pixel diff against IFC, embeds offline QR hash, and indexes O&amp;M manuals." },
+          { org: "Lead Consultant &amp; QA Manager", code: "A", label: "A - As-Built Accuracy Certification", desc: "Certifies that redlines and final coordinates reflect actual site installation." },
+          { org: "Client Facility Management", code: "A", label: "A - Final Asset Handover Acceptance", desc: "Accepts structured digital handover package for building operations." },
+          { org: "Records Archive (NAP / ISO)", code: "I", label: "I - Long-Term Retention Lock", desc: "Applies statutory retention schedule and locks read-only archival copy." }
+        ]
+      }
+    };
+
+    function selectDDM(type, btnEl) {
+      if (btnEl) {
+        document.querySelectorAll(".ddm-pill").forEach(b => b.classList.remove("active"));
+        btnEl.classList.add("active");
+      }
+      const cfg = ddmConfigs[type];
+      document.getElementById("ddm-summary").innerHTML = `<strong>Active Deliverable Protocol (${type}):</strong> ${cfg.sla}`;
+      const grid = document.getElementById("ddm-cards");
+      grid.innerHTML = "";
+      cfg.roles.forEach(role => {
+        grid.innerHTML += `
+          <div class="ddm-role-card">
+            <span class="raci-tag raci-${role.code}">${role.label}</span>
+            <h4>${role.org}</h4>
+            <p style="font-size: 0.85rem; color: var(--muted);">${role.desc}</p>
+          </div>
+        `;
+      });
+    }
+
+    // 3. CLICKABLE PROCESS FLOW DATA
+    const flowSteps = [
+      {
+        step: "Gate 01 &bull; WIP (S0)",
+        title: "Authoring & Naming Check",
+        desc: "Originators prepare drawings/documents in WIP. Before sharing, my automated naming validator checks Project, Originator, Volume, Level, Type, Role, and Sequence codes against ISO 19650.",
+        owner: "Originator &rarr; Document Controller",
+        sla: "Instant Pre-Submission Gate",
+        artifact: "ISO 19650 Naming Schema &amp; Title Block Checklist"
+      },
+      {
+        step: "Gate 02 &bull; QA/QC Audit",
+        title: "Forensic & Metadata Verification",
+        desc: "Every incoming file undergoes metadata completeness screening, revision continuity verification, and Red-Blue pixel diffing against prior revisions to catch unclouded changes.",
+        owner: "Senior Document Controller (FMCL)",
+        sla: "Within 4 Hours of Receipt",
+        artifact: "QA Audit Log &amp; Pixel-Diff Overlay Report"
+      },
+      {
+        step: "Gate 03 &bull; Shared (S1–S3)",
+        title: "Formal CDE Transmittal",
+        desc: "Validated files are ingested into the Common Data Environment (Aconex / Procore / ProjectWise) and distributed via formal Transmittal using the Document Distribution Matrix (DDM).",
+        owner: "Document Control &rarr; Review Team",
+        sla: "Same-Day Dispatch",
+        artifact: "Immutable Transmittal Receipt (TRN)"
+      },
+      {
+        step: "Gate 04 &bull; Review Cycle",
+        title: "Multi-Discipline SLA Tracking",
+        desc: "Parallel or sequential review workflows run with automated reminders at 75% SLA elapsed. Consolidated review comments are logged and returned to the originator cleanly.",
+        owner: "Design Consultants &amp; QA/QC",
+        sla: "5–10 Working Days (By Doc Type)",
+        artifact: "Consolidated Comment Sheet (CRS)"
+      },
+      {
+        step: "Gate 05 &bull; Published (A1)",
+        title: "IFC Release &amp; Superseded Lock",
+        desc: "Approved deliverables receive Status A1 (Issued for Construction) with an embedded offline verification QR stamp. Previous revisions are immediately locked as Superseded to prevent site rework.",
+        owner: "Document Controller &rarr; Site Team",
+        sla: "Immediate Upon Approval Sign-Off",
+        artifact: "QR-Stamped IFC Drawing &amp; Live MDR"
+      },
+      {
+        step: "Gate 06 &bull; Archived",
+        title: "Handover &amp; Retention Governance",
+        desc: "At project closeout, verified As-Built drawings, test certificates, and O&amp;M manuals are compiled into an indexed digital handover dossier governed by statutory retention rules.",
+        owner: "Document Control &amp; Records Manager",
+        sla: "Project Closeout Milestone",
+        artifact: "Indexed Handover Dossier &amp; Retention Schedule"
+      }
+    ];
+
+    function selectFlow(idx) {
+      document.querySelectorAll(".flow-node").forEach((n, i) => {
+        n.classList.toggle("active", i === idx);
+      });
+      const s = flowSteps[idx];
+      document.getElementById("flow-detail").innerHTML = `
+        <h4>${s.step}: ${s.title}</h4>
+        <p style="font-size: 0.94rem; line-height: 1.6;">${s.desc}</p>
+        <div class="flow-meta">
+          <span><strong>Swimlane Owner:</strong> ${s.owner}</span>
+          <span><strong>Target SLA:</strong> ${s.sla}</span>
+          <span><strong>Control Output:</strong> ${s.artifact}</span>
+        </div>
+      `;
+    }
+
+    function initFlow() {
+      const container = document.getElementById("flow-nodes");
+      flowSteps.forEach((s, idx) => {
+        container.innerHTML += `
+          <button class="flow-node ${idx === 0 ? 'active' : ''}" onclick="selectFlow(${idx})">
+            <span class="step-num">${s.step}</span>
+            <strong>${s.title}</strong>
+          </button>
+        `;
+      });
+      selectFlow(0);
+    }
+
+    function scrollToSec(id, btn) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Initialize All Interactive Widgets
+    renderMDR(mdrData);
+    selectDDM("Shop Drawings");
+    initFlow();
+  </script>
+</body>
+</html>
